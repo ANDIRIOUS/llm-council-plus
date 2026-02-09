@@ -1,0 +1,37 @@
+# ============================================================
+# LLM Council Plus - Docker Compose
+# ============================================================
+#
+# Usage:
+#   docker compose up --build        # Build and start
+#   docker compose up -d             # Start in background
+#   docker compose down              # Stop
+#   docker compose logs -f           # View logs
+#
+# API keys: Create a .env file in the project root (see .env.example)
+# ============================================================
+
+services:
+  council:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: council-app
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    volumes:
+      # Persist conversations and settings across container restarts
+      - council-data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  council-data:
+    driver: local

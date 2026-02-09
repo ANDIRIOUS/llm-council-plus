@@ -5,7 +5,9 @@
 // Dynamically determine API base URL based on current hostname
 // This allows the app to work on both localhost and network IPs
 const getApiBase = () => {
-  if (import.meta.env.VITE_API_URL) {
+  // When VITE_API_URL is explicitly set (even to empty string for same-origin/Docker),
+  // use it. Only fall back to port 8001 when the variable is completely undefined.
+  if (import.meta.env.VITE_API_URL !== undefined) {
     return import.meta.env.VITE_API_URL;
   }
   const hostname = window.location.hostname;
