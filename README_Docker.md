@@ -62,7 +62,7 @@ cp .env.example .env
 
 ### Paso 2: Agregar tus API keys
 
-Edita el archivo `.env` con tu editor preferido. Solo necesitas configurar los proveedores que quieras usar:
+Edita el archivo `.env` Solo necesitas configurar los proveedores que quieras usar:
 
 ```bash
 # Minimo: configura al menos un proveedor
